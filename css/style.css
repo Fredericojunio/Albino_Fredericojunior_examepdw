@@ -1,54 +1,70 @@
-{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* ============================================
+   1. REGRAS GERAIS
+   ============================================ */
 
+/* * = seletor universal: aplica-se a TODOS os elementos */
+* {
+    box-sizing: border-box; /* width passa a incluir padding e borda */
+    margin: 0;              /* tira o espaço externo por defeito */
+    padding: 0;             /* tira o espaço interno por defeito */
 }
 
+/* body = seletor de tag: a página inteira */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #fdf6ec;
-    color: #333333;
-    line-height: 1.6;
-
+    font-family: Arial, sans-serif; /* tipo de letra (sans-serif = plano B) */
+    background-color: #fdf6ec;      /* fundo creme (cor em hexadecimal) */
+    color: #333333;                 /* cor do texto */
+    line-height: 1.6;               /* altura da linha, para o texto respirar */
 }
+
+/* ============================================
+   2. CABEÇALHO E MENU (Flexbox)
+   ============================================ */
 
 header {
     background-color: #8b2e16;
     color: white;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 20px;                   /* espaço interno */
+    display: flex;                   /* ativa o Flexbox: filhos ficam na mesma linha */
+    justify-content: space-between;  /* h1 à esquerda, nav à direita */
+    align-items: center;             /* alinha ao centro na vertical */
 }
 
+/* nav a = seletor descendente: os <a> que estão DENTRO do <nav> */
 nav a {
     color: white;
-    text-decoration: none;
+    text-decoration: none;  /* tira o sublinhado */
     margin-left: 15px;
-    font-weight: bold;
+    font-weight: bold;      /* negrito */
 }
 
+/* :hover = pseudo-classe: só aplica quando o rato está por cima */
 nav a:hover {
     text-decoration: underline;
     color: #ffd166;
 }
 
+/* ============================================
+   3. CONTEÚDO PRINCIPAL, CAIXAS E TÍTULOS
+   ============================================ */
+
 main {
-    max-width: 900px;
-    margin: 20px auto;
-    padding: 0 15px;
+    max-width: 900px;     /* largura máxima do conteúdo */
+    margin: 20px auto;    /* 20px cima/baixo; auto nos lados = centra */
+    padding: 0 15px;      /* 0 em cima/baixo, 15px nos lados */
 }
 
+/* .caixa = seletor de CLASSE (ponto): vários elementos podem ter */
 .caixa {
     background-color: white;
-    border: 2px solid #8b2e16;
-    border-radius: 10px;
+    border: 2px solid #8b2e16;   /* espessura, estilo, cor */
+    border-radius: 10px;         /* cantos arredondados */
     padding: 20px;
     margin-bottom: 20px;
-    box-shadow: 4px 4px 8px gray;
+    box-shadow: 4px 4px 8px gray; /* direita, baixo, desfoque, cor */
 }
 
+/* #boas-vindas = seletor de ID (cardinal): só UM elemento */
 #boas-vindas {
     text-align: center;
     background-color: #fff3d6;
@@ -59,17 +75,21 @@ h2 {
     margin-bottom: 10px;
 }
 
+/* ============================================
+   4. IMAGENS E RODAPÉ
+   ============================================ */
+
 img {
-    max-width: 100%;
-    height: auto;
+    max-width: 100%;               /* nunca passa a largura da caixa */
+    height: auto;                  /* mantém a proporção */
     border-radius: 8px;
     margin-top: 15px;
-    transition: transform 0.3s;
+    transition: transform 0.3s;    /* muda devagar (fica no estado normal) */
 }
 
 img:hover {
-    transform: scale(1.05);
-    opacity: 0.9;
+    transform: scale(1.05);        /* aumenta 5% */
+    opacity: 0.9;                  /* ligeiramente transparente */
 }
 
 footer {
@@ -78,4 +98,132 @@ footer {
     text-align: center;
     padding: 15px;
     margin-top: 30px;
+}
+
+/* ============================================
+   5. TABELA E BOTÕES
+   ============================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;  /* junta as bordas das células */
+    margin: 15px 0;
+}
+
+th {
+    background-color: #8b2e16;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* só as linhas do corpo da tabela (não o cabeçalho) */
+tbody tr:hover {
+    background-color: #fff3d6;
+}
+
+button {
+    background-color: #8b2e16;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 16px;
+    cursor: pointer;                     /* mostra a mãozinha */
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #5c1d0d;           /* mais escuro com o rato */
+}
+
+/* ============================================
+   6. FORMULÁRIO
+   ============================================ */
+
+form label {
+    display: block;       /* label ocupa a linha toda; o campo vai por baixo */
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* a vírgula junta seletores que partilham as mesmas regras */
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #999999;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* :focus = quando o campo está selecionado (cursor lá dentro) */
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border: 2px solid #8b2e16;
+    outline: none;        /* tira o contorno azul por defeito */
+}
+
+form button {
+    margin-top: 15px;
+}
+
+/* .erro = classe dos <span> onde o JavaScript escreve as mensagens de erro */
+.erro {
+    display: block;
+    color: red;
+    font-size: 14px;
+    min-height: 18px;     /* reserva espaço para a página não "saltar" */
+}
+
+/* #resultado = id do parágrafo da mensagem de sucesso */
+#resultado {
+    margin-top: 15px;
+    font-weight: bold;
+    color: green;
+}
+
+/* ============================================
+   7. GRID (NOVO) - galeria do sobre.html
+   ============================================ */
+
+.galeria {
+    display: grid;                          /* ativa o Grid: layout em linhas e colunas */
+    grid-template-columns: 1fr 1fr;         /* 2 colunas de igual largura (fr = fração) */
+    gap: 15px;                              /* espaço entre as células */
+    margin-top: 15px;
+}
+
+/* ============================================
+   8. @MEDIA (NOVO) - telemóvel
+   ============================================ */
+
+/* Estas regras só valem quando o ecrã tem 600px de largura ou MENOS */
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;   /* h1 e nav passam a ficar um por baixo do outro */
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;    /* permite aplicar margem em cima/baixo */
+        margin: 8px 6px 0 6px;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;  /* 1 só coluna: imagens empilhadas */
+    }
+
+    th, td {
+        padding: 6px;                /* células mais pequenas */
+        font-size: 14px;
+    }
 }
